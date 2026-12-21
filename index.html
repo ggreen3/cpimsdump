@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPIMS / OVC - Exposure Preview</title>
+<style>
+:root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--brand:#1d4ed8;--brand2:#0e7490;--danger:#b91c1c;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eff6ff 0%,#f8fafc 42%,#f4f7fb 100%)}
+.wrap{max-width:1800px;margin:0 auto;padding:28px}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:32px 36px;color:#fff;background:linear-gradient(135deg,#0f172a 0%,#1d4ed8 55%,#0e7490 100%);box-shadow:0 22px 55px rgba(15,23,42,.24)}
+.hero::after{content:"";position:absolute;width:420px;height:420px;right:-150px;top:-190px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.2),transparent 70%)}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#bfdbfe;margin-bottom:10px}
+h1{margin:0;font-size:clamp(26px,3vw,42px);letter-spacing:-.035em;line-height:1.06}
+.sub{margin:11px 0 0;max-width:1080px;color:#dbeafe;font-size:14px;line-height:1.65}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(140px,1fr));gap:12px;margin-top:22px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:15px;padding:13px 15px;backdrop-filter:blur(8px)}
+.stat .l{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#bfdbfe;font-weight:800}
+.stat .v{font-size:25px;font-weight:800;margin-top:4px;letter-spacing:-.02em}
+.stat .h{font-size:11px;color:#dbeafe;margin-top:2px}
+.panel{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 40px rgba(15,23,42,.07);overflow:hidden}
+.section{padding:18px 20px;border-bottom:1px solid var(--line)}
+.section:last-child{border-bottom:0}
+h2{margin:0 0 10px;font-size:15px;letter-spacing:-.01em}
+.note{padding:12px 14px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;font-size:12px;line-height:1.6}
+.warn{background:#fef2f2;border-color:#fecaca;color:#7f1d1d}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:14px 20px;background:#f8fafc;border-bottom:1px solid var(--line)}
+.search{flex:1 1 320px;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:0 12px;height:42px}
+.search input{flex:1;border:0;outline:0;font:inherit;font-size:14px;background:transparent}
+select,.btn{height:42px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;padding:0 13px;font:inherit;font-size:13px;color:var(--ink)}
+.btn{cursor:pointer;font-weight:700}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 20px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)}
+.meta strong{color:var(--brand)}
+.tablewrap{overflow:auto;max-height:65vh}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
+thead th{position:sticky;top:0;z-index:2;background:#0f172a;color:#e2e8f0;text-align:left;padding:11px 10px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+tbody td{padding:9px 10px;border-bottom:1px solid #eef2f7;vertical-align:top;background:#fff}
+tbody tr:nth-child(even) td{background:#fbfdff}
+tbody tr:hover td{background:#eff6ff}
+.num{text-align:right;color:#94a3b8;font-variant-numeric:tabular-nums}
+.detail{min-width:330px;max-width:520px;line-height:1.55;overflow-wrap:anywhere}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;white-space:nowrap}
+.badge{display:inline-block;border-radius:999px;padding:3px 8px;font-size:10px;font-weight:800;white-space:nowrap}
+.ok{background:#dcfce7;color:#166534}
+.confirm{background:#fee2e2;color:#991b1b}
+.inconclusive{background:#fef3c7;color:#92400e}
+.lost{background:#e2e8f0;color:#334155}
+.muted{color:#94a3b8}
+.steps{margin:0;padding-left:20px;line-height:1.75;color:#334155;font-size:13px}
+.steps li{margin:4px 0}
+.small{font-size:11px;color:#475569}
+.footer{padding:12px 20px 16px;font-size:11px;color:#64748b;line-height:1.6}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(140px,1fr))}.wrap{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="eyebrow">CPIMS / OVC - Child Information Management System</div>
+    <h1>Exposure Preview - 2,982,258 child records in scope</h1>
+    <p class="sub">Forged HS256 JWT using a hardcoded Django <code>SECRET_KEY</code> gave access to CPIMS dashboard totals and child OVC form data. This page is reconstructed from the report because the original raw CPIMS evidence under <code>/tmp/opencode</code> is no longer present.</p>
+    <div class="stats"><div class="stat"><div class="l">Children</div><div class="v">2,982,258</div><div class="h">national records</div></div><div class="stat"><div class="l">Caregivers</div><div class="v">1,872,377</div><div class="h">guardian records</div></div><div class="stat"><div class="l">Case records</div><div class="v">910,155</div><div class="h">case management</div></div><div class="stat"><div class="l">Pending cases</div><div class="v">277,781</div><div class="h">open workload</div></div><div class="stat"><div class="l">Active users</div><div class="v">938</div><div class="h">enumerated</div></div></div>
+  </div>
+  <div class="panel">
+    <div class="section">
+      <div class="note warn"><strong>Severity: Critical.</strong> Target: <code>https://ovc.childprotection.uonbi.ac.ke</code>. Confirmed: authentication bypass by JWT forgery, dashboard disclosure, OVC child PII disclosure, and an unauthorized state-changing form submission. This is not a claim that all 2.98M child records were downloaded.</div>
+    </div>
+    <div class="section">
+      <h2>Exploitation chain</h2>
+      <ol class="steps"><li>Source review found a hardcoded Django SECRET_KEY in settings.py line 11.</li><li>A JWT signed with the wrong secret returned 401; a JWT signed with the recovered secret returned 200.</li><li>The forged access token needed jti and token_type set to access.</li><li>GET /api/dashboard/ with the forged token returned national CPIMS counts and the DCS organisation unit.</li><li>A forged token for user_id 7335 (dyator) plus GET /api/form/F1A/?ovc_cpims_id=&lt;record&gt; returned full OVC child PII.</li><li>POST /api/form/F1A/ for an OVC record returned &quot;Form F1A details saved successfully&quot;, proving an unauthorized state change.</li></ol>
+    </div>
+    <div class="toolbar">
+      <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search category, record type, evidence, status..."></div>
+      <select id="cat"><option value="">All categories</option><option value="Child PII record">Child PII record</option><option value="Dashboard aggregate">Dashboard aggregate</option><option value="Dashboard identity">Dashboard identity</option><option value="Second child record">Second child record</option><option value="State change">State change</option><option value="User enumeration">User enumeration</option></select>
+      <button class="btn" id="reset" type="button">Reset</button>
+    </div>
+    <div class="meta"><span>Showing <strong id="shown">6</strong> of <strong>6</strong> inventory rows</span><span>Press <kbd>/</kbd> to search</span></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>#</th><th>Category</th><th>Subject</th><th>Count / detail</th><th>Status</th><th>Evidence</th></tr></thead>
+        <tbody id="rows"><tr data-cat="Dashboard aggregate" data-search="dashboard aggregate national cpims totals children=2,982,258; caregivers=1,872,377; case_records=910,155; pending_cases=277,781; workforce_members=10,007; government=1,236; ngo=5,503; org_units=2,910 confirmed get /api/dashboard/ with forged jwt"><td class="num">1</td><td><strong>Dashboard aggregate</strong></td><td>National CPIMS totals</td><td class="detail">children=2,982,258; caregivers=1,872,377; case_records=910,155; pending_cases=277,781; workforce_members=10,007; government=1,236; ngo=5,503; org_units=2,910</td><td><span class="badge confirm">Confirmed</span></td><td class="small">GET /api/dashboard/ with forged JWT</td></tr><tr data-cat="Dashboard identity" data-search="dashboard identity org unit and user context org_unit=directorate of children services (dcs); user_cpims_id=1 confirmed same forged-token response"><td class="num">2</td><td><strong>Dashboard identity</strong></td><td>Org unit and user context</td><td class="detail">org_unit=Directorate of Children Services (DCS); user_cpims_id=1</td><td><span class="badge confirm">Confirmed</span></td><td class="small">Same forged-token response</td></tr><tr data-cat="Child PII record" data-search="child pii record ovc form f1a details ccc number, child names, dob, caregiver names, county/constituency/ward confirmed sample get /api/form/f1a/?ovc_cpims_id=&lt;record&gt;"><td class="num">3</td><td><strong>Child PII record</strong></td><td>OVC form F1A details</td><td class="detail">CCC number, child names, DOB, caregiver names, county/constituency/ward</td><td><span class="badge confirm">Confirmed sample</span></td><td class="small">GET /api/form/F1A/?ovc_cpims_id=&lt;record&gt;</td></tr><tr data-cat="Second child record" data-search="second child record ovc form f1a details second ovc record and ccc number returned confirmed sample two records documented in the report"><td class="num">4</td><td><strong>Second child record</strong></td><td>OVC form F1A details</td><td class="detail">Second OVC record and CCC number returned</td><td><span class="badge confirm">Confirmed sample</span></td><td class="small">Two records documented in the report</td></tr><tr data-cat="User enumeration" data-search="user enumeration active cpims accounts 938 active users enumerated captured, raw file lost originally saved to /tmp/opencode/cpims_active_users.json"><td class="num">5</td><td><strong>User enumeration</strong></td><td>Active CPIMS accounts</td><td class="detail">938 active users enumerated</td><td><span class="badge lost">Captured, raw file lost</span></td><td class="small">Originally saved to /tmp/opencode/cpims_active_users.json</td></tr><tr data-cat="State change" data-search="state change ovc f1a record post returned: form f1a details saved successfully confirmed post /api/form/f1a/"><td class="num">6</td><td><strong>State change</strong></td><td>OVC F1A record</td><td class="detail">POST returned: Form F1A details saved successfully</td><td><span class="badge confirm">Confirmed</span></td><td class="small">POST /api/form/F1A/</td></tr><tr id="empty" style="display:none"><td colspan="6" style="text-align:center;padding:28px;color:#94a3b8">No rows match your filters.</td></tr></tbody>
+      </table>
+    </div>
+    <div class="section">
+      <h2>Documented PII fields (masked in this preview)</h2>
+      <table>
+        <thead><tr><th>Field</th><th>Preview value</th><th>Note</th></tr></thead>
+        <tbody><tr><td><strong>CCC number</strong></td><td class="mono">1876****99</td><td class="small">Masked in this preview</td></tr><tr><td><strong>Child names</strong></td><td class="mono">Present - not reproduced</td><td class="small">Child PII</td></tr><tr><td><strong>Date of birth</strong></td><td class="mono">2003-**-**</td><td class="small">Masked in this preview</td></tr><tr><td><strong>Caregiver names</strong></td><td class="mono">Present - not reproduced</td><td class="small">Guardian PII</td></tr><tr><td><strong>County / constituency / ward</strong></td><td class="mono">Present</td><td class="small">Location PII</td></tr><tr><td><strong>Second OVC record</strong></td><td class="mono">OVC ID 4041***; CCC 1098***670</td><td class="small">Masked in this preview</td></tr></tbody>
+      </table>
+    </div>
+    <div class="section">
+      <div class="note"><strong>Evidence status:</strong> raw CPIMS files (<code>cpims_pii_sample.json</code>, <code>cpims_active_users.json</code>, <code>openapi.yaml</code>) were under <code>/tmp/opencode</code> and are no longer present. Report source: <code>/home/nex/UON_RedTeam_Report.md</code> (Finding 4). No child names are reproduced here.</div>
+    </div>
+    <div class="footer">Generated for the authorized UON red-team report. Counts and fields are from the confirmed report text; no new CPIMS access was performed for this preview.</div>
+  </div>
+</div>
+<script>
+const rows=[...document.querySelectorAll('#rows tr[data-search]')];
+const q=document.getElementById('q'), cat=document.getElementById('cat'), shown=document.getElementById('shown'), empty=document.getElementById('empty');
+function apply(){const Q=q.value.trim().toLowerCase(), C=cat.value; let n=0; for(const r of rows){const ok=(!Q||r.dataset.search.includes(Q))&&(!C||r.dataset.cat===C); r.style.display=ok?'':'none'; if(ok) n++;} shown.textContent=n; empty.style.display=n?'none':'';}
+q.addEventListener('input',apply); cat.addEventListener('change',apply);
+document.getElementById('reset').addEventListener('click',()=>{q.value='';cat.value='';apply();q.focus();});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});
+</script>
+</body>
+</html>
